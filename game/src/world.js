@@ -299,11 +299,21 @@
           if (d < bestD) { bestD = d; hideX = e.x; }
         }
       });
-      ctx.save();
-      ctx.translate(hideX, CFG.GROUND_Y - 120);
-      ctx.fillStyle = '#8b5a2b';
-      ctx.beginPath(); ctx.ellipse(0, 0, 26, 12, -0.4, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      // three feathers poking out of the top of the haystack, so the judge
+      // can see *something* is hiding in there (the old single brown blob
+      // sat buried inside the yellow hay and read as nothing at all)
+      var featherCols = ['#8b5a2b', '#b5651d', '#d2691e'];
+      var featherOff = [[-26, -148, -0.5], [0, -160, 0.1], [26, -146, 0.5]];
+      featherOff.forEach(function (f, fi) {
+        ctx.save();
+        ctx.translate(hideX + f[0], CFG.GROUND_Y + f[1]);
+        ctx.rotate(f[2]);
+        ctx.fillStyle = featherCols[fi];
+        ctx.beginPath(); ctx.ellipse(0, 0, 11, 24, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,215,130,0.9)';
+        ctx.beginPath(); ctx.ellipse(0, -12, 4, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = 'bold 30px system-ui, sans-serif';

@@ -309,9 +309,9 @@
       ctx.fillRect(barnX, 380, 220, 150);
       ctx.fillStyle = '#7c2424';
       ctx.beginPath(); ctx.moveTo(barnX - 12, 380); ctx.lineTo(barnX + 110, 300); ctx.lineTo(barnX + 232, 380); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#5a1f1f';
       ctx.fillRect(barnX + 88, 440, 44, 90);
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+      ctx.strokeStyle = '#3a1414'; ctx.lineWidth = 4;
       ctx.strokeRect(barnX + 88, 440, 44, 90);
       ctx.beginPath(); ctx.moveTo(barnX + 88, 440); ctx.lineTo(barnX + 132, 530); ctx.moveTo(barnX + 132, 440); ctx.lineTo(barnX + 88, 530); ctx.stroke();
       [[150, 470, 90], [760, 450, 110], [1150, 480, 80]].forEach(function (tr, k) {
@@ -461,6 +461,11 @@
       ctx.font = 'bold 30px system-ui, sans-serif';
       var pulse = 0.65 + Math.sin(t * 0.09) * 0.35;
       ctx.globalAlpha = pulse;
+      // bright yellow with a dark outline: the old dark-brown text vanished
+      // into the brown gradient at the foot of the title screen
+      ctx.strokeStyle = '#142b12'; ctx.lineWidth = 6;
+      ctx.strokeText('PRESS SPACE OR CLICK TO RUN', 640, 690);
+      ctx.fillStyle = '#ffb703';
       ctx.fillText('PRESS SPACE OR CLICK TO RUN', 640, 690);
       ctx.globalAlpha = 1;
       ctx.font = '20px system-ui, sans-serif';
@@ -477,9 +482,10 @@
       else { g.addColorStop(0, '#571d1d'); g.addColorStop(0.7, '#3a1414'); g.addColorStop(1, '#2b0e0e'); }
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
       if (s.endKind === 'escaped') {
-        // falling confetti (fixed pattern, drifts with t)
+        // falling confetti (fixed pattern, drifts with t) — dense on purpose:
+        // the old sparse scatter left the victory screen mostly bare green
         var confCols = ['#ffb703', '#ff6b6b', '#80b918', '#fff3b0', '#f4845f', '#e9c46a'];
-        for (var ci = 0; ci < 48; ci++) {
+        for (var ci = 0; ci < 96; ci++) {
           var cx = (ci * 263 + 37) % 1280;
           var cy = ((ci * 173 + 53 + t * 0.55) % 760) - 20;
           ctx.save(); ctx.translate(cx, cy); ctx.rotate((ci * 0.7 + t * 0.01) % Math.PI);
@@ -495,9 +501,15 @@
       ctx.fillStyle = s.endKind === 'escaped' ? '#1d3a1d' : '#2b0e0e';
       ctx.fillRect(1020, 540, 170, 80);
       ctx.beginPath(); ctx.moveTo(1008, 540); ctx.lineTo(1105, 490); ctx.lineTo(1202, 540); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = s.endKind === 'escaped' ? '#7a3b12' : '#3a1a1a';
-      ctx.fillRect(1090, 620, 10, 100);
-      ctx.beginPath(); ctx.arc(1095, 510, 34, 0, Math.PI * 2); ctx.fill();
+      // tree beside the barn: a real tree — green canopy on a trunk that
+      // reaches the ground. The old lone brown circle floated in mid-air
+      // (trunk started at the ground strip, canopy 76px above it).
+      ctx.fillStyle = '#7a3b12';
+      ctx.fillRect(1090, 538, 12, 82);
+      ctx.fillStyle = s.endKind === 'escaped' ? '#3a6b32' : '#3a2a1a';
+      ctx.beginPath(); ctx.arc(1096, 502, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(1064, 524, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(1128, 524, 24, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#6b4423';
       for (var fx = 20; fx < 1280; fx += 90) ctx.fillRect(fx, 622, 10, 34);
       ctx.fillRect(0, 632, 1280, 7); ctx.fillRect(0, 646, 1280, 7);
@@ -509,7 +521,7 @@
         ctx.fillStyle = '#fff';
         ctx.font = '30px system-ui, sans-serif';
         ctx.fillText('Free at last — no Thanksgiving dinner for you!', 640, 172);
-        Art.drawTurkey(ctx, 640, 500, 0.9, Math.sin(t * 0.08) * 0.5, false, false);
+        Art.drawTurkey(ctx, 640, 500, 1.15, Math.sin(t * 0.08) * 0.5, false, false);
       } else {
         ctx.fillStyle = '#ff6b6b';
         ctx.font = 'bold 84px system-ui, sans-serif';
